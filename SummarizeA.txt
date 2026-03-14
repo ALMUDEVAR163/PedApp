@@ -1,0 +1,36 @@
+
+##### set current directory
+
+setwd('C:\\your_directory')
+setwd('C:\\USERC\\Pedigree_Applications\\project - MDL Pedigree\\AS example\\distribute')
+
+
+f.list1<-c('PedB05_Uniform_DES.txt','PedB05_Edge_DES.txt','PedB05_Block_DES.txt')
+f.list2<-c('PedB10_Uniform_DES.txt','PedB10_Edge_DES.txt','PedB10_Block_DES.txt')
+f.list3<-c('PedB15_Uniform_DES.txt','PedB15_Edge_DES.txt','PedB15_Block_DES.txt')
+f.list4<-c('PedB20_Uniform_DES.txt','PedB20_Edge_DES.txt','PedB20_Block_DES.txt')
+
+f.list.list<-list(f.list1, f.list2, f.list3, f.list4)
+
+lab1<-paste('N = ',c(1:4)*5*75)
+lab2<-c('Uniform','Edge','Block')
+
+par(mfrow=c(4,3), mar=c(2, 4, 2, 2) + 0.1) 
+for (iii in 1:4) {
+
+	f.list<-f.list.list[[iii]]
+	
+	for (i in 1:3) {
+		des.scan<-scan(f.list[i])
+		des.matrix<-matrix(des.scan, 1000, length(des.scan)/1000, byrow=T)
+		ncol<-dim(des.matrix)[2]
+		ind.t<-rep(1:4,ncol/4)
+		boxplot(cbind(des.matrix[, ind.t <= 2], des.matrix[, ind.t >= 3]), ylim=c(0,150), xaxt='n', cex.axis=1.25)
+		title(paste(lab1[iii],'-',lab2[i]),cex=1.25)
+		lines(c(1,ncol/2),c(39,39))
+		lines(c(1+ncol/2, ncol),c(14,14))
+		lines( c(0.5+ncol/2, 0.5+ncol/2), c(135, 155), lty=3)
+		text(c(0.25*ncol, 0.75*ncol), c(138,138),  c("39 desc", "14 desc"), cex=1.25) 
+	}
+}
+
